@@ -1,22 +1,10 @@
-
-/* =========================================
-   LEGENDS GARAGE
-   SISTEMA DE GERENCIAMENTO DE VEÍCULOS
-   E FABRICANTES
-========================================= */
-
-/* =========================================
-   1. CONFIGURAÇÃO DAS APIs
-========================================= */
+git chek
 
 const API_BASE = "https://6b0624cb57fa1297bb557b9e.mockapi.io/Legends-garage-api";
 
 const API_VEICULOS = `${API_BASE}/veiculos`;
 const API_FABRICANTES = `${API_BASE}/fabricantes`;
 
-/* =========================================
-   2. ELEMENTOS E DADOS DO SISTEMA
-========================================= */
 
 let veiculos = [];
 let fabricantes = [];
@@ -24,9 +12,6 @@ let fabricantes = [];
 let editandoVeiculo = null;
 let editandoFabricante = null;
 
-/* =========================================
-   3. FUNÇÕES AUXILIARES
-========================================= */
 
 function selecionar(seletor) {
     return document.querySelector(seletor);
@@ -69,9 +54,6 @@ function mostrarMensagem(mensagem) {
     alert(mensagem);
 }
 
-/* =========================================
-   4. COMUNICAÇÃO COM A API
-========================================= */
 
 async function requisicaoAPI(url, metodo = "GET", dados = null) {
     const configuracao = {
@@ -100,9 +82,6 @@ async function requisicaoAPI(url, metodo = "GET", dados = null) {
     return texto ? JSON.parse(texto) : null;
 }
 
-/* =========================================
-   5. CARREGAR OS DADOS DAS APIs
-========================================= */
 
 async function carregarVeiculos() {
     try {
@@ -130,10 +109,6 @@ async function carregarFabricantes() {
     }
 }
 
-/* =========================================
-   6. ATUALIZAR TODA A INTERFACE
-========================================= */
-
 function atualizarSistema() {
     renderizarVeiculos();
     renderizarFabricantes();
@@ -141,9 +116,6 @@ function atualizarSistema() {
     atualizarContagemCategorias();
 }
 
-/* =========================================
-   7. RENDERIZAR VEÍCULOS
-========================================= */
 
 function criarCardVeiculo(veiculo) {
     return `
@@ -212,9 +184,6 @@ function renderizarVeiculos(lista = veiculos) {
     }
 }
 
-/* =========================================
-   8. RENDERIZAR FABRICANTES
-========================================= */
 
 function criarCardFabricante(fabricante) {
     return `
@@ -288,9 +257,6 @@ function renderizarFabricantes() {
     });
 }
 
-/* =========================================
-   9. DASHBOARD
-========================================= */
 
 function atualizarDashboard() {
     const totalVeiculos = selecionar("#total-veiculos");
@@ -330,9 +296,7 @@ function atualizarDashboard() {
     }
 }
 
-/* =========================================
-   10. CONTAGEM DA GARAGEM
-========================================= */
+
 
 function obterCategoria(categoria) {
     const nome = normalizarTexto(categoria);
@@ -370,9 +334,6 @@ function atualizarContagemCategorias() {
     });
 }
 
-/* =========================================
-   11. CADASTRAR VEÍCULO - POST
-========================================= */
 
 function obterDadosVeiculo() {
     return {
@@ -435,10 +396,6 @@ async function cadastrarVeiculo(evento) {
     }
 }
 
-/* =========================================
-   12. EDITAR VEÍCULO
-========================================= */
-
 function editarVeiculo(id) {
     const veiculo = veiculos.find(item => String(item.id) === String(id));
 
@@ -482,9 +439,6 @@ function restaurarFormularioVeiculo() {
     }
 }
 
-/* =========================================
-   13. EXCLUIR VEÍCULO - DELETE
-========================================= */
 
 async function excluirVeiculo(id) {
     const confirmar = confirm("Deseja realmente excluir este veículo?");
@@ -503,9 +457,6 @@ async function excluirVeiculo(id) {
     }
 }
 
-/* =========================================
-   14. CADASTRAR FABRICANTE - POST
-========================================= */
 
 function obterDadosFabricante() {
     return {
@@ -564,10 +515,6 @@ async function cadastrarFabricante(evento) {
     }
 }
 
-/* =========================================
-   15. EDITAR FABRICANTE
-========================================= */
-
 function editarFabricante(id) {
     const fabricante = fabricantes.find(
         item => String(item.id) === String(id)
@@ -611,9 +558,6 @@ function restaurarFormularioFabricante() {
     }
 }
 
-/* =========================================
-   16. EXCLUIR FABRICANTE - DELETE
-========================================= */
 
 async function excluirFabricante(id) {
     const confirmar = confirm("Deseja realmente excluir este fabricante?");
@@ -631,10 +575,6 @@ async function excluirFabricante(id) {
         mostrarMensagem("Não foi possível excluir o fabricante.");
     }
 }
-
-/* =========================================
-   17. PESQUISA E FILTRO DE VEÍCULOS
-========================================= */
 
 function filtrarVeiculos() {
     const campoPesquisa = selecionar("#pesquisa-carro");
@@ -662,10 +602,6 @@ function filtrarVeiculos() {
 
     renderizarVeiculos(resultado);
 }
-
-/* =========================================
-   18. NAVEGAÇÃO ENTRE SEÇÕES
-========================================= */
 
 function abrirSecao(id) {
     const secao = selecionar(`#${id}`);
@@ -734,9 +670,6 @@ function configurarNavegacao() {
     }
 }
 
-/* =========================================
-   19. ABAS DA CONCESSIONÁRIA
-========================================= */
 
 function abrirAba(nome) {
     selecionarTodos(".dealership-tab").forEach(aba => {
@@ -762,9 +695,6 @@ function configurarAbas() {
     });
 }
 
-/* =========================================
-   20. CLIQUE NAS CATEGORIAS DA GARAGEM
-========================================= */
 
 function configurarCategorias() {
     selecionarTodos("[data-category]").forEach(card => {
@@ -784,9 +714,6 @@ function configurarCategorias() {
     });
 }
 
-/* =========================================
-   21. CONFIGURAR FORMULÁRIOS
-========================================= */
 
 function configurarFormularios() {
     const formularioVeiculo = selecionar("#form-veiculo");
@@ -809,10 +736,6 @@ function configurarFormularios() {
     }
 }
 
-/* =========================================
-   22. CONFIGURAR PESQUISA
-========================================= */
-
 function configurarPesquisa() {
     const pesquisa = selecionar("#pesquisa-carro");
     const filtro = selecionar("#filtro-categoria");
@@ -826,9 +749,7 @@ function configurarPesquisa() {
     }
 }
 
-/* =========================================
-   23. INICIALIZAÇÃO DO SISTEMA
-========================================= */
+
 
 async function iniciarSistema() {
     configurarNavegacao();
