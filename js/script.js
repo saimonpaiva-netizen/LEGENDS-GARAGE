@@ -1,22 +1,8 @@
 
-/* =========================================
-   LEGENDS GARAGE
-   SISTEMA DE GERENCIAMENTO DE VEÍCULOS
-   E FABRICANTES
-========================================= */
-
-/* =========================================
-   1. CONFIGURAÇÃO DAS APIs
-========================================= */
-
 const API_BASE = "https://6b0624cb57fa1297bb557b9e.mockapi.io/Legends-garage-api";
 
 const API_VEICULOS = `${API_BASE}/veiculos`;
 const API_FABRICANTES = `${API_BASE}/fabricantes`;
-
-/* =========================================
-   2. ELEMENTOS E DADOS DO SISTEMA
-========================================= */
 
 let veiculos = [];
 let fabricantes = [];
@@ -24,9 +10,7 @@ let fabricantes = [];
 let editandoVeiculo = null;
 let editandoFabricante = null;
 
-/* =========================================
-   3. FUNÇÕES AUXILIARES
-========================================= */
+let temporizadorMensagem = null;
 
 function selecionar(seletor) {
     return document.querySelector(seletor);
@@ -65,13 +49,46 @@ function formatarMoeda(valor) {
     });
 }
 
-function mostrarMensagem(mensagem) {
-    alert(mensagem);
-}
+function mostrarMensagem(mensagem, tipo = "sucesso") {
+    let elemento = selecionar("#mensagem-sistema");
 
-/* =========================================
-   4. COMUNICAÇÃO COM A API
-========================================= */
+    if (!elemento) {
+        elemento = document.createElement("div");
+        elemento.id = "mensagem-sistema";
+        elemento.setAttribute("role", "status");
+        elemento.setAttribute("aria-live", "polite");
+
+        Object.assign(elemento.style, {
+            position: "fixed",
+            top: "20px",
+            right: "20px",
+            zIndex: "9999",
+            padding: "15px 22px",
+            borderRadius: "8px",
+            color: "#ffffff",
+            fontFamily: "Arial, sans-serif",
+            fontSize: "14px",
+            maxWidth: "350px",
+            boxShadow: "0 4px 15px rgba(0,0,0,0.3)",
+            display: "none"
+        });
+
+        document.body.appendChild(elemento);
+    }
+
+    clearTimeout(temporizadorMensagem);
+
+    elemento.textContent = mensagem;
+
+    elemento.style.backgroundColor =
+        tipo === "erro" ? "#b3261e" : "#218838";
+
+    elemento.style.display = "block";
+
+    temporizadorMensagem = setTimeout(() => {
+        elemento.style.display = "none";
+    }, 3500);
+}
 
 async function requisicaoAPI(url, metodo = "GET", dados = null) {
     const configuracao = {
@@ -100,10 +117,6 @@ async function requisicaoAPI(url, metodo = "GET", dados = null) {
     return texto ? JSON.parse(texto) : null;
 }
 
-/* =========================================
-   5. CARREGAR OS DADOS DAS APIs
-========================================= */
-
 async function carregarVeiculos() {
     try {
         const dados = await requisicaoAPI(API_VEICULOS);
@@ -111,9 +124,14 @@ async function carregarVeiculos() {
         veiculos = Array.isArray(dados) ? dados : [];
 
         atualizarSistema();
+
     } catch (erro) {
         console.error("Erro ao carregar veículos:", erro);
-        mostrarMensagem("Não foi possível carregar os veículos.");
+
+        mostrarMensagem(
+            "Não foi possível carregar os veículos.",
+            "erro"
+        );
     }
 }
 
@@ -124,15 +142,54 @@ async function carregarFabricantes() {
         fabricantes = Array.isArray(dados) ? dados : [];
 
         atualizarSistema();
+
     } catch (erro) {
         console.error("Erro ao carregar fabricantes:", erro);
-        mostrarMensagem("Não foi possível carregar os fabricantes.");
+
+        mostrarMensagem(
+            "Não foi possível carregar os fabricantes.",
+            "erro"
+        );
     }
 }
 
-/* =========================================
-   6. ATUALIZAR TODA A INTERFACE
-========================================= */
+async function buscarVeiculoPorId(id) {
+    try {
+        return await requisicaoAPI(
+            `${API_VEICULOS}/${encodeURIComponent(id)}`,
+            "GET"
+        );
+
+    } catch (erro) {
+        console.error("Erro ao buscar veículo por ID:", erro);
+
+        mostrarMensagem(
+            "Não foi possível encontrar esse veículo.",
+            "erro"
+        );
+
+        return null;
+    }
+}
+
+async function buscarFabricantePorId(id) {
+    try {
+        return await requisicaoAPI(
+            `${API_FABRICANTES}/${encodeURIComponent(id)}`,
+            "GET"
+        );
+
+    } catch (erro) {
+        console.error("Erro ao buscar fabricante por ID:", erro);
+
+        mostrarMensagem(
+            "Não foi possível encontrar esse fabricante.",
+            "erro"
+        );
+
+        return null;
+    }
+}
 
 function atualizarSistema() {
     renderizarVeiculos();
@@ -141,13 +198,10 @@ function atualizarSistema() {
     atualizarContagemCategorias();
 }
 
-/* =========================================
-   7. RENDERIZAR VEÍCULOS
-========================================= */
-
 function criarCardVeiculo(veiculo) {
     return `
         <article class="vehicle-card">
+
             <div class="vehicle-card-content">
 
                 <span class="vehicle-category">
@@ -160,9 +214,22 @@ function criarCardVeiculo(veiculo) {
                 </h3>
 
                 <div class="vehicle-info">
-                    <p><strong>Ano:</strong> ${escaparHTML(veiculo.ano)}</p>
-                    <p><strong>Potência:</strong> ${escaparHTML(veiculo.potencia)} CV</p>
-                    <p><strong>Cor:</strong> ${escaparHTML(veiculo.cor)}</p>
+
+                    <p>
+                        <strong>Ano:</strong>
+                        ${escaparHTML(veiculo.ano)}
+                    </p>
+
+                    <p>
+                        <strong>Potência:</strong>
+                        ${escaparHTML(veiculo.potencia)} CV
+                    </p>
+
+                    <p>
+                        <strong>Cor:</strong>
+                        ${escaparHTML(veiculo.cor)}
+                    </p>
+
                 </div>
 
                 <strong>
@@ -173,33 +240,43 @@ function criarCardVeiculo(veiculo) {
 
             <div class="vehicle-card-actions">
 
-                <button type="button" onclick="editarVeiculo('${veiculo.id}')">
+                <button
+                    type="button"
+                    onclick="editarVeiculo('${escaparHTML(veiculo.id)}')">
                     EDITAR
                 </button>
 
                 <button
                     type="button"
                     class="delete-button"
-                    onclick="excluirVeiculo('${veiculo.id}')">
+                    onclick="excluirVeiculo('${escaparHTML(veiculo.id)}')">
                     EXCLUIR
                 </button>
 
             </div>
+
         </article>
     `;
 }
 
 function renderizarVeiculos(lista = veiculos) {
     const listaColecao = selecionar("#lista-veiculos");
-    const listaConcessionaria = selecionar("#lista-veiculos-concessionaria");
+
+    const listaConcessionaria = selecionar(
+        "#lista-veiculos-concessionaria"
+    );
 
     const html = lista.length
         ? lista.map(criarCardVeiculo).join("")
         : `
             <div class="empty-state">
+
                 <i class="fa-solid fa-car"></i>
+
                 <h3>NENHUM VEÍCULO ENCONTRADO</h3>
+
                 <p>Cadastre um veículo para começar sua coleção.</p>
+
             </div>
         `;
 
@@ -212,15 +289,13 @@ function renderizarVeiculos(lista = veiculos) {
     }
 }
 
-/* =========================================
-   8. RENDERIZAR FABRICANTES
-========================================= */
-
 function criarCardFabricante(fabricante) {
     return `
         <article class="manufacturer-card">
 
-            <h3>${escaparHTML(fabricante.nome)}</h3>
+            <h3>
+                ${escaparHTML(fabricante.nome)}
+            </h3>
 
             <p>
                 <strong>País:</strong>
@@ -245,14 +320,14 @@ function criarCardFabricante(fabricante) {
 
                 <button
                     type="button"
-                    onclick="editarFabricante('${fabricante.id}')">
+                    onclick="editarFabricante('${escaparHTML(fabricante.id)}')">
                     EDITAR
                 </button>
 
                 <button
                     type="button"
                     class="delete-button"
-                    onclick="excluirFabricante('${fabricante.id}')">
+                    onclick="excluirFabricante('${escaparHTML(fabricante.id)}')">
                     EXCLUIR
                 </button>
 
@@ -273,9 +348,13 @@ function renderizarFabricantes() {
         ? fabricantes.map(criarCardFabricante).join("")
         : `
             <div class="empty-state">
+
                 <i class="fa-solid fa-industry"></i>
+
                 <h3>NENHUM FABRICANTE CADASTRADO</h3>
+
                 <p>Cadastre uma montadora para exibi-la aqui.</p>
+
             </div>
         `;
 
@@ -287,10 +366,6 @@ function renderizarFabricantes() {
         }
     });
 }
-
-/* =========================================
-   9. DASHBOARD
-========================================= */
 
 function atualizarDashboard() {
     const totalVeiculos = selecionar("#total-veiculos");
@@ -330,10 +405,6 @@ function atualizarDashboard() {
     }
 }
 
-/* =========================================
-   10. CONTAGEM DA GARAGEM
-========================================= */
-
 function obterCategoria(categoria) {
     const nome = normalizarTexto(categoria);
 
@@ -358,6 +429,7 @@ function atualizarContagemCategorias() {
 
     veiculos.forEach(veiculo => {
         const categoria = obterCategoria(veiculo.categoria);
+
         contagens[categoria]++;
     });
 
@@ -370,31 +442,33 @@ function atualizarContagemCategorias() {
     });
 }
 
-/* =========================================
-   11. CADASTRAR VEÍCULO - POST
-========================================= */
-
 function obterDadosVeiculo() {
     return {
         marca: selecionar("#marca")?.value.trim() || "",
         modelo: selecionar("#modelo")?.value.trim() || "",
-        ano: selecionar("#ano")?.value.trim() || "",
+        ano: Number(selecionar("#ano")?.value || 0),
         preco: Number(selecionar("#preco")?.value || 0),
-        potencia: selecionar("#potencia")?.value.trim() || "",
+        potencia: Number(selecionar("#potencia")?.value || 0),
         categoria: selecionar("#categoria")?.value || "",
         cor: selecionar("#cor")?.value.trim() || ""
     };
 }
 
 function validarVeiculo(dados) {
+    const anoAtual = new Date().getFullYear();
+
     return (
-        dados.marca &&
-        dados.modelo &&
-        dados.ano &&
+        dados.marca.length > 0 &&
+        dados.modelo.length > 0 &&
+        Number.isInteger(dados.ano) &&
+        dados.ano >= 1886 &&
+        dados.ano <= anoAtual + 1 &&
+        Number.isFinite(dados.preco) &&
         dados.preco > 0 &&
-        dados.potencia &&
-        dados.categoria &&
-        dados.cor
+        Number.isFinite(dados.potencia) &&
+        dados.potencia > 0 &&
+        dados.categoria.length > 0 &&
+        dados.cor.length > 0
     );
 }
 
@@ -404,22 +478,32 @@ async function cadastrarVeiculo(evento) {
     const dados = obterDadosVeiculo();
 
     if (!validarVeiculo(dados)) {
-        mostrarMensagem("Preencha todos os campos corretamente.");
+        mostrarMensagem(
+            "Verifique os campos. O ano deve ser válido, o preço e a potência devem ser maiores que zero.",
+            "erro"
+        );
+
         return;
     }
 
     try {
         if (editandoVeiculo !== null) {
             await requisicaoAPI(
-                `${API_VEICULOS}/${editandoVeiculo}`,
+                `${API_VEICULOS}/${encodeURIComponent(editandoVeiculo)}`,
                 "PUT",
                 dados
             );
 
             editandoVeiculo = null;
+
             mostrarMensagem("Veículo atualizado com sucesso!");
+
         } else {
-            await requisicaoAPI(API_VEICULOS, "POST", dados);
+            await requisicaoAPI(
+                API_VEICULOS,
+                "POST",
+                dados
+            );
 
             mostrarMensagem("Veículo cadastrado com sucesso!");
         }
@@ -429,21 +513,21 @@ async function cadastrarVeiculo(evento) {
         await carregarVeiculos();
 
         restaurarFormularioVeiculo();
+
     } catch (erro) {
         console.error("Erro ao salvar veículo:", erro);
-        mostrarMensagem("Não foi possível salvar o veículo.");
+
+        mostrarMensagem(
+            "Não foi possível salvar o veículo.",
+            "erro"
+        );
     }
 }
 
-/* =========================================
-   12. EDITAR VEÍCULO
-========================================= */
-
-function editarVeiculo(id) {
-    const veiculo = veiculos.find(item => String(item.id) === String(id));
+async function editarVeiculo(id) {
+    const veiculo = await buscarVeiculoPorId(id);
 
     if (!veiculo) {
-        mostrarMensagem("Veículo não encontrado.");
         return;
     }
 
@@ -460,7 +544,9 @@ function editarVeiculo(id) {
     abrirSecao("concessionaria");
     abrirAba("veiculos");
 
-    const botao = selecionar("#form-veiculo button[type='submit']");
+    const botao = selecionar(
+        "#form-veiculo button[type='submit']"
+    );
 
     if (botao) {
         botao.textContent = "SALVAR ALTERAÇÕES";
@@ -475,55 +561,67 @@ function editarVeiculo(id) {
 function restaurarFormularioVeiculo() {
     editandoVeiculo = null;
 
-    const botao = selecionar("#form-veiculo button[type='submit']");
+    const botao = selecionar(
+        "#form-veiculo button[type='submit']"
+    );
 
     if (botao) {
         botao.textContent = "CADASTRAR VEÍCULO";
     }
 }
 
-/* =========================================
-   13. EXCLUIR VEÍCULO - DELETE
-========================================= */
-
 async function excluirVeiculo(id) {
-    const confirmar = confirm("Deseja realmente excluir este veículo?");
+    const confirmar = confirm(
+        "Deseja realmente excluir este veículo?"
+    );
 
-    if (!confirmar) return;
+    if (!confirmar) {
+        return;
+    }
 
     try {
-        await requisicaoAPI(`${API_VEICULOS}/${id}`, "DELETE");
+        await requisicaoAPI(
+            `${API_VEICULOS}/${encodeURIComponent(id)}`,
+            "DELETE"
+        );
 
         await carregarVeiculos();
 
         mostrarMensagem("Veículo excluído com sucesso!");
+
     } catch (erro) {
         console.error("Erro ao excluir veículo:", erro);
-        mostrarMensagem("Não foi possível excluir o veículo.");
+
+        mostrarMensagem(
+            "Não foi possível excluir o veículo.",
+            "erro"
+        );
     }
 }
-
-/* =========================================
-   14. CADASTRAR FABRICANTE - POST
-========================================= */
 
 function obterDadosFabricante() {
     return {
         nome: selecionar("#nome-fabricante")?.value.trim() || "",
         pais: selecionar("#pais-fabricante")?.value.trim() || "",
-        ano_fundacao: selecionar("#ano-fundacao")?.value.trim() || "",
+        ano_fundacao: Number(
+            selecionar("#ano-fundacao")?.value || 0
+        ),
         especialidade: selecionar("#especialidade")?.value.trim() || "",
         descricao: selecionar("#descricao-fabricante")?.value.trim() || ""
     };
 }
 
 function validarFabricante(dados) {
+    const anoAtual = new Date().getFullYear();
+
     return (
-        dados.nome &&
-        dados.pais &&
-        dados.ano_fundacao &&
-        dados.especialidade &&
-        dados.descricao
+        dados.nome.length > 0 &&
+        dados.pais.length > 0 &&
+        Number.isInteger(dados.ano_fundacao) &&
+        dados.ano_fundacao >= 1800 &&
+        dados.ano_fundacao <= anoAtual &&
+        dados.especialidade.length > 0 &&
+        dados.descricao.length > 0
     );
 }
 
@@ -533,22 +631,32 @@ async function cadastrarFabricante(evento) {
     const dados = obterDadosFabricante();
 
     if (!validarFabricante(dados)) {
-        mostrarMensagem("Preencha todos os campos do fabricante.");
+        mostrarMensagem(
+            "Verifique os campos. O ano de fundação deve estar entre 1800 e o ano atual.",
+            "erro"
+        );
+
         return;
     }
 
     try {
         if (editandoFabricante !== null) {
             await requisicaoAPI(
-                `${API_FABRICANTES}/${editandoFabricante}`,
+                `${API_FABRICANTES}/${encodeURIComponent(editandoFabricante)}`,
                 "PUT",
                 dados
             );
 
             editandoFabricante = null;
+
             mostrarMensagem("Fabricante atualizado com sucesso!");
+
         } else {
-            await requisicaoAPI(API_FABRICANTES, "POST", dados);
+            await requisicaoAPI(
+                API_FABRICANTES,
+                "POST",
+                dados
+            );
 
             mostrarMensagem("Fabricante cadastrado com sucesso!");
         }
@@ -558,23 +666,21 @@ async function cadastrarFabricante(evento) {
         await carregarFabricantes();
 
         restaurarFormularioFabricante();
+
     } catch (erro) {
         console.error("Erro ao salvar fabricante:", erro);
-        mostrarMensagem("Não foi possível salvar o fabricante.");
+
+        mostrarMensagem(
+            "Não foi possível salvar o fabricante.",
+            "erro"
+        );
     }
 }
 
-/* =========================================
-   15. EDITAR FABRICANTE
-========================================= */
-
-function editarFabricante(id) {
-    const fabricante = fabricantes.find(
-        item => String(item.id) === String(id)
-    );
+async function editarFabricante(id) {
+    const fabricante = await buscarFabricantePorId(id);
 
     if (!fabricante) {
-        mostrarMensagem("Fabricante não encontrado.");
         return;
     }
 
@@ -589,7 +695,9 @@ function editarFabricante(id) {
     abrirSecao("concessionaria");
     abrirAba("fabricantes");
 
-    const botao = selecionar("#form-fabricante button[type='submit']");
+    const botao = selecionar(
+        "#form-fabricante button[type='submit']"
+    );
 
     if (botao) {
         botao.textContent = "SALVAR ALTERAÇÕES";
@@ -604,43 +712,53 @@ function editarFabricante(id) {
 function restaurarFormularioFabricante() {
     editandoFabricante = null;
 
-    const botao = selecionar("#form-fabricante button[type='submit']");
+    const botao = selecionar(
+        "#form-fabricante button[type='submit']"
+    );
 
     if (botao) {
         botao.textContent = "CADASTRAR FABRICANTE";
     }
 }
 
-/* =========================================
-   16. EXCLUIR FABRICANTE - DELETE
-========================================= */
-
 async function excluirFabricante(id) {
-    const confirmar = confirm("Deseja realmente excluir este fabricante?");
+    const confirmar = confirm(
+        "Deseja realmente excluir este fabricante?"
+    );
 
-    if (!confirmar) return;
+    if (!confirmar) {
+        return;
+    }
 
     try {
-        await requisicaoAPI(`${API_FABRICANTES}/${id}`, "DELETE");
+        await requisicaoAPI(
+            `${API_FABRICANTES}/${encodeURIComponent(id)}`,
+            "DELETE"
+        );
 
         await carregarFabricantes();
 
         mostrarMensagem("Fabricante excluído com sucesso!");
+
     } catch (erro) {
         console.error("Erro ao excluir fabricante:", erro);
-        mostrarMensagem("Não foi possível excluir o fabricante.");
+
+        mostrarMensagem(
+            "Não foi possível excluir o fabricante.",
+            "erro"
+        );
     }
 }
 
-/* =========================================
-   17. PESQUISA E FILTRO DE VEÍCULOS
-========================================= */
-
 function filtrarVeiculos() {
     const campoPesquisa = selecionar("#pesquisa-carro");
+
     const campoCategoria = selecionar("#filtro-categoria");
 
-    const pesquisa = normalizarTexto(campoPesquisa?.value || "");
+    const pesquisa = normalizarTexto(
+        campoPesquisa?.value || ""
+    );
+
     const categoriaSelecionada = normalizarTexto(
         campoCategoria?.value || ""
     );
@@ -663,14 +781,12 @@ function filtrarVeiculos() {
     renderizarVeiculos(resultado);
 }
 
-/* =========================================
-   18. NAVEGAÇÃO ENTRE SEÇÕES
-========================================= */
-
 function abrirSecao(id) {
     const secao = selecionar(`#${id}`);
 
-    if (!secao) return;
+    if (!secao) {
+        return;
+    }
 
     selecionarTodos(".content-section").forEach(item => {
         item.classList.remove("active");
@@ -704,13 +820,18 @@ function configurarNavegacao() {
         link.addEventListener("click", evento => {
             const destino = link.getAttribute("href");
 
-            if (!destino || !destino.startsWith("#")) return;
+            if (!destino || !destino.startsWith("#")) {
+                return;
+            }
 
             const id = destino.substring(1);
 
-            if (!selecionar(`#${id}`)) return;
+            if (!selecionar(`#${id}`)) {
+                return;
+            }
 
             evento.preventDefault();
+
             abrirSecao(id);
         });
     });
@@ -733,10 +854,6 @@ function configurarNavegacao() {
         abrirSecao("dashboard");
     }
 }
-
-/* =========================================
-   19. ABAS DA CONCESSIONÁRIA
-========================================= */
 
 function abrirAba(nome) {
     selecionarTodos(".dealership-tab").forEach(aba => {
@@ -762,10 +879,6 @@ function configurarAbas() {
     });
 }
 
-/* =========================================
-   20. CLIQUE NAS CATEGORIAS DA GARAGEM
-========================================= */
-
 function configurarCategorias() {
     selecionarTodos("[data-category]").forEach(card => {
         card.addEventListener("click", () => {
@@ -784,16 +897,16 @@ function configurarCategorias() {
     });
 }
 
-/* =========================================
-   21. CONFIGURAR FORMULÁRIOS
-========================================= */
-
 function configurarFormularios() {
     const formularioVeiculo = selecionar("#form-veiculo");
+
     const formularioFabricante = selecionar("#form-fabricante");
 
     if (formularioVeiculo) {
-        formularioVeiculo.addEventListener("submit", cadastrarVeiculo);
+        formularioVeiculo.addEventListener(
+            "submit",
+            cadastrarVeiculo
+        );
 
         formularioVeiculo.addEventListener("reset", () => {
             restaurarFormularioVeiculo();
@@ -801,7 +914,10 @@ function configurarFormularios() {
     }
 
     if (formularioFabricante) {
-        formularioFabricante.addEventListener("submit", cadastrarFabricante);
+        formularioFabricante.addEventListener(
+            "submit",
+            cadastrarFabricante
+        );
 
         formularioFabricante.addEventListener("reset", () => {
             restaurarFormularioFabricante();
@@ -809,12 +925,9 @@ function configurarFormularios() {
     }
 }
 
-/* =========================================
-   22. CONFIGURAR PESQUISA
-========================================= */
-
 function configurarPesquisa() {
     const pesquisa = selecionar("#pesquisa-carro");
+
     const filtro = selecionar("#filtro-categoria");
 
     if (pesquisa) {
@@ -826,15 +939,15 @@ function configurarPesquisa() {
     }
 }
 
-/* =========================================
-   23. INICIALIZAÇÃO DO SISTEMA
-========================================= */
-
 async function iniciarSistema() {
     configurarNavegacao();
+
     configurarAbas();
+
     configurarCategorias();
+
     configurarFormularios();
+
     configurarPesquisa();
 
     await Promise.all([
@@ -843,4 +956,7 @@ async function iniciarSistema() {
     ]);
 }
 
-document.addEventListener("DOMContentLoaded", iniciarSistema);
+document.addEventListener(
+    "DOMContentLoaded",
+    iniciarSistema
+);
