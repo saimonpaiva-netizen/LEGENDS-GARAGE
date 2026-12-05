@@ -4,16 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Legends Garage — Gerencie sua coleção de automóveis e fabricantes.">
-
-    <title>Legends Garage | My Collection</title>
+    <title>Legends Garage</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <script src="../js/script.js" defer></script>
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        .content-section { display: none !important; }
+        .content-section.active { display: block !important; }
+    </style>
+
+    <script src="js/script.js" defer></script>
 </head>
 
 <body>
@@ -196,6 +202,10 @@
                         <option value="Sedan">Sedan</option>
                         <option value="Outros">Outros</option>
                     </select>
+
+                    <button type="button" class="primary-button" onclick="filtrarVeiculos()">
+                        FILTRAR
+                    </button>
 
                 </div>
 
@@ -516,6 +526,7 @@
             </div>
 
         </section>
+
         <!-- SOBRE -->
 
         <section id="sobre" class="content-section">
@@ -553,8 +564,7 @@
                         um legado. Aqui, sua garagem vira uma coleção viva.
                     </p>
 
-
-                         <a href="#concessionaria" class="primary-button" style="margin-top: 10px;">
+                    <a href="#concessionaria" class="primary-button" style="margin-top: 10px;">
                         CADASTRAR VEÍCULO
                         <i class="fa-solid fa-arrow-right"></i>
                     </a>
@@ -571,7 +581,6 @@
 
         </section>
 
-        <!-- FOOTER -->
 
         <footer class="footer">
 
@@ -592,5 +601,3 @@
 
 </body>
 </html>
-
-                 
