@@ -1,23 +1,13 @@
-
 :root {
     --orange: #ff6500;
     --background: #080808;
-    --sidebar: #0d0d0d;
     --surface: #121212;
-    --surface-light: #191919;
     --border: #252525;
     --white: #f5f5f5;
-    --gray: #999999;
-
+    --gray: #999;
     --font-title: 'Barlow Condensed', sans-serif;
     --font-text: 'Montserrat', sans-serif;
-
-    --transition: 0.3s ease;
 }
-
-/* =========================================
-   RESET
-========================================= */
 
 * {
     margin: 0;
@@ -25,305 +15,143 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 35px;
-}
-
 body {
     background: var(--background);
     color: var(--white);
     font-family: var(--font-text);
-    min-height: 100vh;
-    overflow-x: hidden;
 }
 
-button,
-input,
-select,
-textarea {
+button, input, select, textarea {
     font: inherit;
-}
-
-button,
-a {
-    -webkit-tap-highlight-color: transparent;
 }
 
 a {
     color: inherit;
     text-decoration: none;
+    cursor: pointer;
 }
 
 button {
     cursor: pointer;
 }
 
-img {
-    display: block;
-    max-width: 100%;
-}
-
-/* =========================================
-   ESTRUTURA PRINCIPAL
-========================================= */
-
 .app-container {
     min-height: 100vh;
 }
 
 .main-content {
-    margin-left: 250px;
-    padding: 0 45px;
-    min-height: 100vh;
-    max-width: 1700px;
+    margin-left: 230px;
+    padding: 0 30px;
 }
 
-/* =========================================
-   MENU LATERAL
-========================================= */
+.content-section {
+    display: none;
+    padding-bottom: 50px;
+}
+
+.content-section.active {
+    display: block;
+}
+
+
 
 .sidebar {
-    width: 250px;
-    height: 100vh;
-
     position: fixed;
-    top: 0;
-    left: 0;
-
-    display: flex;
-    flex-direction: column;
-
-    padding: 35px 22px;
-
-    background: var(--sidebar);
+    width: 230px;
+    height: 100vh;
+    padding: 25px 18px;
+    background: #0d0d0d;
     border-right: 1px solid var(--border);
-
-    z-index: 100;
 }
 
 .logo {
-    display: flex;
-    flex-direction: column;
-
+    display: block;
     font-family: var(--font-title);
-    font-size: 31px;
-    font-weight: 800;
-
-    line-height: 0.85;
-    letter-spacing: 2px;
-
-    margin-bottom: 65px;
-}
-
-.logo span {
-    color: var(--white);
+    font-size: 29px;
+    margin-bottom: 40px;
 }
 
 .logo strong {
     color: var(--orange);
 }
 
-.sidebar-label {
-    color: var(--gray);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 20px;
-}
-
 .sidebar-nav {
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 8px;
 }
 
 .nav-link {
-    position: relative;
-
-    display: flex;
-    align-items: center;
-    gap: 14px;
-
-    padding: 15px 13px;
-
+    padding: 12px;
     color: var(--gray);
     font-size: 12px;
-    font-weight: 600;
-
-    border-radius: 5px;
-
-    transition: var(--transition);
 }
 
-.nav-link i {
-    width: 19px;
-    font-size: 15px;
-    text-align: center;
-}
-
-.nav-link:hover,
-.nav-link.active {
+.nav-link.active,
+.nav-link:hover {
     color: var(--orange);
-    background: rgba(255, 101, 0, 0.08);
+    background: var(--surface);
 }
-
-.nav-link.active::before {
-    content: "";
-    position: absolute;
-    left: -22px;
-    width: 3px;
-    height: 28px;
-    background: var(--orange);
-}
-
-.sidebar-footer {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-
-    margin-top: auto;
-    padding-top: 25px;
-
-    border-top: 1px solid var(--border);
-}
-
-.sidebar-footer span {
-    font-family: var(--font-title);
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.sidebar-footer small {
-    color: var(--gray);
-    font-size: 9px;
-    letter-spacing: 2px;
-}
-
-/* =========================================
-   CABEÇALHO
-========================================= */
 
 .topbar {
-    min-height: 80px;
-
+    min-height: 70px;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-
+    align-items: center;
     border-bottom: 1px solid var(--border);
-    margin-bottom: 45px;
-}
-
-.breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    color: var(--gray);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-}
-
-.breadcrumb i {
-    color: var(--orange);
-    font-size: 9px;
-}
-
-.topbar-status {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-
-    color: var(--gray);
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-}
-
-.status-dot {
-    width: 7px;
-    height: 7px;
-
-    border-radius: 50%;
-    background: var(--orange);
-}
-
-/* =========================================
-   SEÇÕES
-========================================= */
-
-.content-section {
-    padding-bottom: 100px;
-    scroll-margin-top: 30px;
+    margin-bottom: 30px;
+    font-size: 11px;
 }
 
 .section-heading {
-    margin-bottom: 30px;
+    margin-bottom: 22px;
 }
 
-.section-subtitle {
-    display: block;
-
-    color: var(--orange);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
-
-    margin-bottom: 9px;
+.section-heading h2,
+.hero-content h1 {
+    font-family: var(--font-title);
 }
 
 .section-heading h2 {
-    font-family: var(--font-title);
-    font-size: 39px;
-    font-weight: 700;
-    letter-spacing: 1px;
+    font-size: 32px;
 }
 
-.section-heading p {
+.section-heading p,
+.hero-content p {
     color: var(--gray);
-    font-size: 12px;
-    line-height: 1.8;
+    font-size: 11px;
     margin-top: 8px;
 }
 
-/* =========================================
-   DASHBOARD - HERO
-========================================= */
+.section-subtitle {
+    color: var(--orange);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
 
 .hero {
-    min-height: 390px;
-
+    min-height: 320px;
     position: relative;
-
     display: flex;
     align-items: center;
-
     overflow: hidden;
-
     background: #101010;
-    border: 1px solid var(--border);
-
-    margin-bottom: 65px;
+    margin-bottom: 35px;
 }
 
 .hero-content {
     position: relative;
     z-index: 2;
-
-    width: 52%;
-    padding: 45px;
+    width: 55%;
+    padding: 30px;
 }
 
 .hero-content h1 {
-    font-family: var(--font-title);
-    font-size: clamp(55px, 7vw, 95px);
-    font-weight: 800;
-    line-height: 0.9;
-
-    margin: 15px 0;
+    font-size: clamp(45px, 6vw, 75px);
+    line-height: 1;
+    margin: 12px 0;
 }
 
 .hero-content h1 span {
@@ -331,35 +159,22 @@ img {
 }
 
 .hero-content p {
-    color: var(--gray);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 3px;
-
-    margin-bottom: 30px;
+    margin-bottom: 22px;
 }
 
 .hero-image {
     position: absolute;
     top: 0;
     right: 0;
-
-    width: 58%;
+    width: 60%;
     height: 100%;
 }
 
 .hero-image::after {
     content: "";
-
     position: absolute;
     inset: 0;
-
-    background: linear-gradient(
-        90deg,
-        #101010 0%,
-        rgba(16, 16, 16, 0.25) 40%,
-        rgba(0, 0, 0, 0.05) 100%
-    );
+    background: linear-gradient(90deg, #101010, transparent);
 }
 
 .hero-image img {
@@ -368,452 +183,175 @@ img {
     object-fit: cover;
 }
 
-.hero-number {
-    position: absolute;
-    right: 25px;
-    bottom: 15px;
 
-    color: rgba(255, 255, 255, 0.12);
-
-    font-family: var(--font-title);
-    font-size: 65px;
-    font-weight: 800;
-}
-
-/* =========================================
-   BOTÕES
-========================================= */
 
 .primary-button,
 .secondary-button {
-    min-height: 45px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-
-    padding: 0 22px;
-
-    border: 1px solid transparent;
-
+    padding: 11px 16px;
+    border: 1px solid var(--border);
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 1px;
-
-    transition: var(--transition);
 }
 
 .primary-button {
     background: var(--orange);
     color: #080808;
-}
-
-.primary-button:hover {
-    background: #ff8533;
-    transform: translateY(-2px);
+    border-color: var(--orange);
 }
 
 .secondary-button {
     background: transparent;
-    color: var(--gray);
-    border-color: var(--border);
-}
-
-.secondary-button:hover {
     color: var(--white);
-    border-color: var(--white);
 }
-
-.hero-button {
-    width: fit-content;
-}
-
-/* =========================================
-   DASHBOARD - INDICADORES
-========================================= */
 
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-
-    margin-bottom: 65px;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
 }
 
 .stat-card {
-    min-height: 175px;
-    padding: 22px;
-
+    padding: 20px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-
+    gap: 10px;
     background: var(--surface);
     border: 1px solid var(--border);
-
-    transition: var(--transition);
 }
 
-.stat-card:hover {
-    border-color: var(--orange);
-    transform: translateY(-3px);
-}
-
-.stat-icon {
-    width: 35px;
-    height: 35px;
-
-    display: grid;
-    place-items: center;
-
-    color: var(--orange);
-    background: rgba(255, 101, 0, 0.1);
-
-    margin-bottom: 17px;
-}
-
-.stat-card > span {
+.stat-card span {
     color: var(--gray);
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.2px;
+    font-size: 10px;
 }
 
 .stat-card strong {
     font-family: var(--font-title);
-    font-size: 29px;
-    font-weight: 700;
-
-    margin: 5px 0;
+    font-size: 25px;
+    overflow-wrap: anywhere;
 }
 
-.stat-card small {
-    color: var(--gray);
-    font-size: 9px;
-}
-
-/* =========================================
-   DASHBOARD - ATIVIDADE
-========================================= */
-
-.activity-heading {
-    margin-top: 45px;
-}
-
-.dashboard-activity {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 35px;
-}
-
-.empty-state {
-    min-height: 180px;
-    padding: 30px 20px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    text-align: center;
-}
-
-.empty-state i {
-    color: var(--orange);
-    font-size: 28px;
-    margin-bottom: 18px;
-}
-
-.empty-state h3 {
-    font-family: var(--font-title);
-    font-size: 22px;
-    letter-spacing: 1px;
-    margin-bottom: 8px;
-}
-
-.empty-state p {
-    color: var(--gray);
-    font-size: 11px;
-    line-height: 1.8;
-}
-
-/* =========================================
-   MINHA COLEÇÃO
-========================================= */
 
 .collection-toolbar {
     display: flex;
-    gap: 15px;
-    margin-bottom: 30px;
+    gap: 10px;
+    margin-bottom: 22px;
 }
 
 .search-box,
-.filter-box {
-    min-height: 48px;
-
-    display: flex;
-    align-items: center;
-
+.filter-box,
+#pesquisa-carro,
+#filtro-categoria {
+    padding: 10px;
     background: var(--surface);
+    color: var(--white);
     border: 1px solid var(--border);
 }
 
 .search-box {
     flex: 1;
-    gap: 12px;
-    padding: 0 15px;
-}
-
-.search-box i {
-    color: var(--orange);
-    font-size: 13px;
 }
 
 .search-box input {
     width: 100%;
-    height: 45px;
-
     background: transparent;
     border: none;
     outline: none;
-
     color: var(--white);
-    font-size: 11px;
 }
 
-.filter-box select {
-    min-width: 190px;
-    height: 46px;
-    padding: 0 12px;
-
-    background: var(--surface);
-    border: none;
-    outline: none;
-
-    color: var(--white);
-    font-size: 10px;
+#filtro-categoria {
+    min-width: 150px;
 }
 
-input::placeholder,
-textarea::placeholder {
-    color: #666;
-}
-
-.vehicle-grid {
+.vehicle-grid,
+.category-grid,
+.manufacturer-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    gap: 15px;
 }
 
-/* =========================================
-   CARDS DE VEÍCULOS
-========================================= */
-
-.vehicle-card {
-    overflow: hidden;
-
+.vehicle-card,
+.category-card,
+.manufacturer-card {
+    padding: 18px;
     background: var(--surface);
     border: 1px solid var(--border);
-
-    transition: var(--transition);
 }
 
-.vehicle-card:hover {
-    border-color: var(--orange);
-    transform: translateY(-3px);
+.vehicle-card h3,
+.category-card h3,
+.manufacturer-card h3 {
+    font-family: var(--font-title);
+    margin-bottom: 10px;
 }
 
-.vehicle-card-content {
-    padding: 22px;
+.vehicle-card p,
+.manufacturer-card p,
+.category-card p {
+    color: var(--gray);
+    font-size: 11px;
+    line-height: 1.7;
 }
 
 .vehicle-category {
-    display: inline-block;
-
-    padding: 6px 10px;
-
-    background: rgba(255, 101, 0, 0.1);
     color: var(--orange);
-
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.vehicle-card h3 {
-    font-family: var(--font-title);
-    font-size: 25px;
-    font-weight: 700;
-    margin: 15px 0;
-}
-
-.vehicle-card p {
-    color: var(--gray);
     font-size: 10px;
-    line-height: 2;
 }
 
-.vehicle-card strong {
-    display: block;
-
+.vehicle-card strong,
+.manufacturer-card strong,
+.category-card strong {
     color: var(--orange);
-    font-family: var(--font-title);
-    font-size: 23px;
-
-    margin-top: 14px;
 }
 
-.vehicle-card-actions {
+.vehicle-card-actions,
+.manufacturer-card-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-
-    padding: 15px 20px;
-    border-top: 1px solid var(--border);
+    margin-top: 15px;
 }
 
-.vehicle-card-actions button {
-    padding: 9px 11px;
-
+.vehicle-card-actions button,
+.manufacturer-card-actions button {
+    padding: 8px;
     background: transparent;
     border: 1px solid var(--border);
-
-    color: var(--gray);
-    font-size: 9px;
-    font-weight: 700;
-
-    transition: var(--transition);
-}
-
-.vehicle-card-actions button:hover {
-    color: var(--orange);
-    border-color: var(--orange);
-}
-
-.delete-button:hover {
-    color: #ff4d4d !important;
-    border-color: #ff4d4d !important;
-}
-
-/* =========================================
-   GARAGEM - CATEGORIAS
-========================================= */
-
-.category-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.category-card {
-    position: relative;
-
-    min-height: 205px;
-    padding: 28px;
-
-    overflow: hidden;
-
-    background: var(--surface);
-    border: 1px solid var(--border);
-
-    cursor: pointer;
-
-    transition: var(--transition);
-}
-
-.category-card:hover {
-    border-color: var(--orange);
-    background: var(--surface-light);
-    transform: translateY(-3px);
-}
-
-.category-icon {
-    width: 45px;
-    height: 45px;
-
-    display: grid;
-    place-items: center;
-
-    background: rgba(255, 101, 0, 0.1);
-    color: var(--orange);
-
-    font-size: 18px;
-    margin-bottom: 20px;
-}
-
-.category-card > span {
-    position: absolute;
-    top: 25px;
-    right: 25px;
-
-    color: #444;
-
-    font-family: var(--font-title);
-    font-size: 30px;
-}
-
-.category-card h3 {
-    font-family: var(--font-title);
-    font-size: 26px;
-    letter-spacing: 1px;
-    margin-bottom: 7px;
-}
-
-.category-card p {
-    color: var(--gray);
+    color: var(--white);
     font-size: 10px;
 }
 
-/* =========================================
-   CONCESSIONÁRIA - ABAS
-========================================= */
+.delete-button:hover {
+    color: #ff4d4d;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 25px;
+    text-align: center;
+    color: var(--gray);
+}
+
 
 .dealership-tabs {
     display: flex;
     gap: 10px;
-
-    margin: 30px 0;
-
+    margin-bottom: 20px;
     border-bottom: 1px solid var(--border);
 }
 
 .dealership-tab {
-    min-height: 52px;
-
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    padding: 0 22px;
-
+    padding: 12px;
     background: transparent;
     border: none;
-    border-bottom: 2px solid transparent;
-
     color: var(--gray);
-
-    font-family: var(--font-title);
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: 1px;
-
-    transition: var(--transition);
 }
 
-.dealership-tab i {
-    font-size: 13px;
-}
-
-.dealership-tab:hover,
 .dealership-tab.active {
     color: var(--orange);
-    border-bottom-color: var(--orange);
+    border-bottom: 2px solid var(--orange);
 }
-
-/* =========================================
-   CONCESSIONÁRIA - CONTEÚDOS
-========================================= */
 
 .dealership-content {
     display: none;
@@ -823,554 +361,152 @@ textarea::placeholder {
     display: block;
 }
 
-#aba-veiculos,
-#aba-fabricantes {
-    padding-top: 5px;
-}
-
-/* =========================================
-   FORMULÁRIOS - CABEÇALHOS
-========================================= */
-
 .form-heading {
-    margin: 35px 0 25px;
+    margin: 20px 0;
 }
-
-.form-heading h3 {
-    font-family: var(--font-title);
-    font-size: 30px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.form-heading p {
-    color: var(--gray);
-    font-size: 11px;
-    line-height: 1.8;
-    margin-top: 7px;
-}
-
-/* =========================================
-   FORMULÁRIOS - VEÍCULOS E FABRICANTES
-========================================= */
 
 #form-veiculo,
 #form-fabricante {
-    padding: 28px;
-
+    padding: 20px;
+    margin: 15px 0;
     background: var(--surface);
     border: 1px solid var(--border);
-}
-
-#form-fabricante {
-    margin-bottom: 35px;
 }
 
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
+    gap: 16px;
 }
 
 .form-group {
-    min-width: 0;
-
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 7px;
 }
 
 .form-group label {
     color: var(--gray);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
+    font-size: 11px;
 }
 
 .form-group input,
 .form-group select,
 .form-group textarea {
     width: 100%;
-    min-height: 46px;
-
-    padding: 12px 14px;
-
-    background: #0b0b0b;
+    padding: 11px;
+    background: var(--background);
     border: 1px solid var(--border);
-    border-radius: 0;
-
-    outline: none;
-
     color: var(--white);
     font-size: 11px;
-
-    transition: var(--transition);
 }
 
 .form-group textarea {
-    min-height: 115px;
-    resize: vertical;
-    line-height: 1.8;
+    min-height: 90px;
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-    border-color: var(--orange);
-}
-
-.form-group select option {
-    background: var(--surface);
-    color: var(--white);
+    outline: 1px solid var(--orange);
 }
 
 .full-width {
     grid-column: 1 / -1;
 }
 
-/* =========================================
-   FORMULÁRIOS - BOTÕES
-========================================= */
-
 .form-actions {
     display: flex;
     justify-content: flex-end;
-    gap: 12px;
-
-    margin-top: 28px;
-    padding-top: 20px;
-
-    border-top: 1px solid var(--border);
-}
-
-/* =========================================
-   FABRICANTES - LISTAGEM
-========================================= */
-
-.manufacturer-list-section {
-    margin-top: 60px;
-    padding-top: 25px;
-
-    border-top: 1px solid var(--border);
-}
-
-.manufacturer-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-
-    margin-top: 25px;
-}
-
-.manufacturer-card {
-    padding: 24px;
-
-    background: var(--surface);
-    border: 1px solid var(--border);
-
-    transition: var(--transition);
-}
-
-.manufacturer-card:hover {
-    border-color: var(--orange);
-    transform: translateY(-3px);
-}
-
-.manufacturer-card h3 {
-    color: var(--white);
-
-    font-family: var(--font-title);
-    font-size: 25px;
-    letter-spacing: 1px;
-
-    margin-bottom: 12px;
-}
-
-.manufacturer-card p {
-    color: var(--gray);
-    font-size: 11px;
-    line-height: 1.9;
-    margin-bottom: 8px;
-}
-
-.manufacturer-card strong {
-    color: var(--orange);
-}
-
-.manufacturer-card-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-
+    gap: 10px;
     margin-top: 20px;
 }
 
-.manufacturer-card-actions button {
-    padding: 9px 12px;
-
-    background: transparent;
-    border: 1px solid var(--border);
-
-    color: var(--gray);
-    font-size: 9px;
-    font-weight: 700;
-
-    transition: var(--transition);
+.manufacturer-list-section {
+    margin-top: 30px;
 }
 
-.manufacturer-card-actions button:hover {
-    color: var(--orange);
-    border-color: var(--orange);
-}
 
-/* =========================================
-   SOBRE - CONTEÚDO
-========================================= */
 
 .about-container {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 25px;
-
-    align-items: stretch;
-}
-
-.about-content {
-    padding: 35px;
-
+    padding: 20px;
     background: var(--surface);
     border: 1px solid var(--border);
 }
-
-.about-content h3 {
-    font-family: var(--font-title);
-    font-size: 45px;
-    font-weight: 700;
-    line-height: 0.95;
-
-    margin: 20px 0;
-}
-
-.about-content p {
-    color: var(--gray);
-    font-size: 12px;
-    line-height: 2;
-
-    margin-bottom: 14px;
-}
-
-.about-highlight {
-    min-height: 280px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    background: var(--surface);
-    border: 1px solid var(--border);
-
-    text-align: center;
-}
-
-.about-highlight > span {
-    color: var(--orange);
-
-    font-family: var(--font-title);
-    font-size: 95px;
-    font-weight: 800;
-}
-
-.about-highlight strong {
-    font-family: var(--font-title);
-    font-size: 24px;
-    letter-spacing: 2px;
-}
-
-.about-highlight small {
-    color: var(--gray);
-    font-size: 9px;
-    letter-spacing: 3px;
-
-    margin-top: 8px;
-}
-
-/* =========================================
-   FOOTER
-========================================= */
 
 .footer {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 20px;
-
-    padding: 28px 0;
-
+    gap: 15px;
+    padding: 22px 0;
     border-top: 1px solid var(--border);
-}
-
-.footer-logo {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.footer-logo strong {
-    font-family: var(--font-title);
-    font-size: 19px;
-    letter-spacing: 1px;
-}
-
-.footer-logo span {
-    color: var(--orange);
-    font-size: 8px;
-    letter-spacing: 1.5px;
-}
-
-.footer p {
     color: var(--gray);
-    font-size: 9px;
+    font-size: 10px;
 }
 
-/* =========================================
-   RESPONSIVIDADE - NOTEBOOKS
-========================================= */
 
-@media (max-width: 1100px) {
 
+@media (max-width: 900px) {
     .main-content {
-        padding: 0 28px;
+        padding: 0 20px;
     }
 
-    .stats-grid {
+    .vehicle-grid,
+    .category-grid,
+    .manufacturer-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
-    .vehicle-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .hero-content h1 {
-        font-size: 65px;
-    }
-
 }
 
-/* =========================================
-   RESPONSIVIDADE - TABLETS
-========================================= */
-
-@media (max-width: 760px) {
-
+@media (max-width: 650px) {
     .sidebar {
-        position: relative;
-
+        position: static;
         width: 100%;
         height: auto;
-
-        padding: 18px 20px;
-
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-    }
-
-    .logo {
-        font-size: 25px;
-        margin-bottom: 20px;
-    }
-
-    .sidebar-label,
-    .sidebar-footer {
-        display: none;
     }
 
     .sidebar-nav {
         flex-direction: row;
         flex-wrap: wrap;
-        gap: 5px;
     }
 
     .nav-link {
         flex: 1 1 30%;
-
-        justify-content: center;
-        gap: 7px;
-
-        padding: 11px 7px;
-        font-size: 9px;
+        text-align: center;
     }
 
-    .nav-link.active::before {
-        display: none;
-    }
-
-    .nav-link i {
-        font-size: 12px;
-    }
-
-.main-content {
+    .main-content {
         margin-left: 0;
-        padding: 0 20px;
-    }
-
-    .topbar {
-        min-height: 65px;
-        margin-bottom: 30px;
+        padding: 0 12px;
     }
 
     .hero {
-        min-height: 360px;
+        min-height: 280px;
     }
 
     .hero-content {
         width: 100%;
-        padding: 30px;
     }
 
     .hero-image {
         width: 100%;
-        opacity: 0.35;
+        opacity: 0.3;
     }
 
-    .hero-image::after {
-        background: linear-gradient(
-            90deg,
-            #101010 0%,
-            rgba(16, 16, 16, 0.55) 100%
-        );
-    }
-
-    .hero-content h1 {
-        font-size: 62px;
-    }
-
+    .stats-grid,
+    .vehicle-grid,
     .category-grid,
-    .manufacturer-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .about-container {
-        grid-template-columns: 1fr;
-    }
-
-    .collection-toolbar {
-        flex-direction: column;
-    }
-
-    .filter-box,
-    .filter-box select {
-        width: 100%;
-    }
-
+    .manufacturer-grid,
     .form-grid {
         grid-template-columns: 1fr;
+    }
+
+    .collection-toolbar,
+    .form-actions {
+        flex-direction: column;
     }
 
     .full-width {
         grid-column: auto;
     }
-
-}
-
-/* =========================================
-   RESPONSIVIDADE - CELULARES
-========================================= */
-
-@media (max-width: 480px) {
-
-    .main-content {
-        padding: 0 15px;
-    }
-
-    .breadcrumb {
-        font-size: 8px;
-        gap: 7px;
-    }
-
-    .topbar-status {
-        font-size: 8px;
-    }
-
-    .section-heading h2 {
-        font-size: 32px;
-    }
-
-    .hero {
-        min-height: 330px;
-    }
-
-    .hero-content {
-        padding: 22px;
-    }
-
-    .hero-content h1 {
-        font-size: 52px;
-    }
-
-    .hero-content p {
-        font-size: 9px;
-        letter-spacing: 2px;
-    }
-
-    .stats-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .vehicle-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .stat-card {
-        min-height: 150px;
-    }
-
-    .dealership-tabs {
-        gap: 0;
-    }
-
-    .dealership-tab {
-        flex: 1;
-        justify-content: center;
-
-        padding: 0 8px;
-
-        font-size: 15px;
-    }
-
-    #form-veiculo,
-    #form-fabricante {
-        padding: 18px;
-    }
-
-    .form-actions {
-        flex-direction: column;
-    }
-
-    .form-actions button {
-        width: 100%;
-    }
-
-    .about-content {
-        padding: 23px;
-    }
-
-    .about-content h3 {
-        font-size: 36px;
-    }
-
-    .about-highlight {
-        min-height: 230px;
-    }
-
-    .about-highlight > span {
-        font-size: 75px;
-    }
-
-    .footer {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
 }
