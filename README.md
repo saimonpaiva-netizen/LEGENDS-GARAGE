@@ -1,191 +1,212 @@
 # LEGENDS GARAGE
-
 ### MORE THAN CARS. A COLLECTION.
 
-<img src ="assets/images/porsche-readme.jpg" width="780" >  
-
+![Legends Garage](assets/images/porsche-readme.jpg)
 
 ---
 
 ## 1. Sobre o projeto
 
-O **Legends Garage** é um sistema web desenvolvido para o gerenciamento de uma coleção de automóveis e fabricantes.
-
-A aplicação permite cadastrar, consultar, atualizar, excluir e organizar veículos e fabricantes por meio de duas APIs REST.
-
-O sistema possui uma interface desenvolvida para facilitar o gerenciamento das informações, oferecendo recursos de pesquisa, filtragem e visualização dos dados cadastrados.
+O Legends Garage é uma garagem digital voltada à organização de coleções automotivas. O sistema permite cadastrar, consultar, editar, excluir e filtrar veículos e fabricantes, além de acompanhar informações da coleção em um dashboard.
 
 ## 2. Objetivo
 
-Desenvolver uma aplicação web que demonstre conhecimentos em desenvolvimento Front-End, integração com APIs REST, operações CRUD e testes de requisições utilizando o Postman.
-
-O projeto também busca aplicar conceitos de manipulação do DOM, validação de formulários e organização de código.
+Desenvolver uma aplicação web que demonstre conhecimentos em desenvolvimento front-end e integração com API REST, utilizando requisições HTTP para gerenciar dados.
 
 ## 3. Tecnologias utilizadas
 
-<p align="left">
-  <img src="https://img.shields.io/badge/HTML5-Estrutura-orange?logo=html5" alt="HTML5">
-  <img src="https://img.shields.io/badge/CSS3-Estilização-blue?logo=css3" alt="CSS3">
-  <img src="https://img.shields.io/badge/JavaScript-Lógica-yellow?logo=javascript" alt="JavaScript">
-  <img src="https://img.shields.io/badge/APIs-REST-green" alt="APIs REST">
-  <img src="https://img.shields.io/badge/MockAPI-API%20REST-blue" alt="MockAPI">
-  <img src="https://img.shields.io/badge/Postman-Testes-orange?logo=postman" alt="Postman">
-  <img src="https://img.shields.io/badge/Git-Versionamento-red?logo=git">
-  <img src="https://img.shields.io/badge/GitHub-Repositório-black?logo=github" alt="GitHub">
-</p>
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/pt-BR/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/pt-BR/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript)
+[![MockAPI](https://img.shields.io/badge/MockAPI-grey?style=for-the-badge)](https://mockapi.io/)
+[![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)](https://www.postman.com/)
+[![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)](https://git-scm.com/)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/)
+
+| Tecnologia | Utilização |
+|---|---|
+| HTML5 | Estrutura da aplicação |
+| CSS3 | Estilização e responsividade |
+| JavaScript | Lógica e manipulação do DOM |
+| Fetch API | Comunicação com a API REST |
+| MockAPI | Armazenamento dos dados |
+| Postman | Testes das requisições HTTP |
+| Git e GitHub | Controle de versão e hospedagem |
 
 ## 4. Funcionalidades
 
-### 4.1 Veículos
+### 4.1. Veículos
 
 - Cadastrar veículos.
-- Consultar e listar veículos cadastrados.
-- Buscar veículos por ID.
-- Atualizar informações dos veículos.
-- Excluir veículos.
-- Pesquisar veículos.
-- Filtrar veículos por categoria.
-- Visualizar informações e indicadores da coleção.
+- Listar veículos cadastrados.
+- Pesquisar por marca, modelo ou ano.
+- Filtrar por categoria.
+- Consultar os dados pelo ID durante a edição.
+- Editar informações.
+- Excluir registros.
 
-### 4.2 Fabricantes
+### 4.2. Fabricantes
 
 - Cadastrar fabricantes.
-- Consultar e listar fabricantes cadastrados.
-- Buscar fabricantes por ID.
-- Atualizar informações dos fabricantes.
-- Excluir fabricantes.
+- Editar informações.
+- Excluir registros.
 
-### 4.3 Dashboard
+### 4.3. Dashboard
 
-- Total de veículos cadastrados.
+O painel apresenta informações calculadas a partir dos registros da API:
+
+- Quantidade total de veículos.
 - Valor total da coleção.
+- Quantidade de categorias.
 - Total de fabricantes.
-- Contagem de veículos por categoria.
-- Informações sobre os cadastros.
+- Último cadastro.
 
-## 5. Integração com APIs
+## 5. Tema e campos
 
-O projeto utiliza duas APIs desenvolvidas na plataforma MockAPI, responsáveis pelo armazenamento e gerenciamento dos dados.
+O tema escolhido é uma coleção de veículos, organizada em duas entidades: veículos e fabricantes.
+
+### 5.1. Veículos
+
+| Campo | Tipo de dado | Descrição |
+|---|---|---|
+| marca | Texto | Marca do veículo |
+| modelo | Texto | Modelo do veículo |
+| ano | Número | Ano de fabricação |
+| preco | Número | Valor do veículo |
+| potencia | Número | Potência do veículo |
+| categoria | Categoria fixa | Classificação do veículo |
+| cor | Texto | Cor do veículo |
+
+**Categorias disponíveis:**
+
+- Esportivo
+- Clássico
+- Supercarro
+- SUV
+- Sedan
+- Outros
+
+### 5.2. Fabricantes
+
+| Campo | Tipo de dado | Descrição |
+|---|---|---|
+| nome | Texto | Nome do fabricante |
+| pais | Texto | País de origem |
+| ano_fundacao | Número | Ano de fundação |
+| especialidade | Categoria fixa | Área de especialidade |
+| descricao | Texto | Descrição do fabricante |
+
+**Especialidades disponíveis:**
+
+- Esportivos
+- Supercarros
+- Luxo
+- Clássicos
+- SUVs
+- Diversos
+
+## 6. Integração com API REST
+
+O Legends Garage utiliza uma API REST desenvolvida no MockAPI para armazenar e gerenciar os registros de veículos e fabricantes.
 
 **URL base:**
+https://mockapi.io/projects/6b0624cb57fa1297bb557b9e.mockapi.io/Legends-garage-api
 
-```text
-https://6b0624cb57fa1297bb557b9e.mockapi.io/Legends-garage-api
-```
-
-### API de veículos
-
-```http
-/veiculos
-```
-
-Responsável pelo gerenciamento dos automóveis cadastrados.
-
-### API de fabricantes
-
-```http
-/fabricantes
-```
-
-Responsável pelo gerenciamento dos fabricantes cadastrados.
-
-### Campos dos veículos
-
-| Campo | Tipo |
-|---|---|
-| marca | Texto |
-| modelo | Texto |
-| ano | Número |
-| preco | Número |
-| potencia | Número |
-| categoria | Categoria fixa |
-| cor | Texto |
-
-**Categorias disponíveis:** Esportivo, Clássico, Supercarro, SUV, Sedan e Outros.
-
-### Campos dos fabricantes
-
-| Campo | Tipo |
-|---|---|
-| nome | Texto |
-| pais | Texto |
-| ano_fundacao | Número |
-| especialidade | Texto |
-| descricao | Texto |
-
-## 6. Operações CRUD
-
-O gerenciamento dos registros utiliza os métodos HTTP:
-
-| Operação | Método HTTP | Descrição |
+| Recurso | Endpoint | Acesso |
 |---|---|---|
-| Create | POST | Cadastrar dados |
-| Read | GET | Consultar dados |
-| Update | PUT | Atualizar dados |
-| Delete | DELETE | Excluir dados |
+| Veículos | `/veiculos` | [Consultar veículos](https://6b0624cb57fa1297bb557b9e.mockapi.io/Legends-garage-api/veiculos) |
+| Fabricantes | `/fabricantes` | [Consultar fabricantes](https://6b0624cb57fa1297bb557b9e.mockapi.io/Legends-garage-api/fabricantes) |
 
-### Consultas GET
+### 6.1. Métodos HTTP
 
-**GET geral** :consulta todos os registros de uma entidade.
+| Método | Funcionalidade |
+|---|---|
+| GET | Consultar registros |
+| GET por ID | Consultar um registro específico |
+| POST | Cadastrar registros |
+| PUT | Atualizar registros |
+| DELETE | Excluir registros |
 
-```http
-GET /veiculos
-```
+As requisições são realizadas utilizando `fetch()` no JavaScript.
 
-**GET por ID:** consulta um registro específico.
+## 7. Validação e tratamento de dados
 
-```http
-GET /veiculos/5
-```
+A aplicação possui validações para evitar o envio de campos obrigatórios vazios e valores numéricos inválidos.
 
+Também utiliza funções auxiliares para normalizar textos, escapar caracteres HTML, formatar valores monetários e exibir mensagens ao usuário.
 
-A consulta por ID também é utilizada durante a edição para recuperar as informações do registro e preencher o formulário.
+## 8. Testes com Postman
 
-## 7. Testes com Postman
+O Postman é utilizado para testar e documentar as requisições da API.
 
-Foram realizados testes utilizando o Postman para verificar as requisições HTTP e o funcionamento das duas APIs.
+A coleção `LEGENDS GARAGE API` possui dez requisições:
 
-A coleção de requisições foi exportada e armazenada no projeto:
+- GET geral de veículos.
+- GET de veículos por ID.
+- POST de veículos.
+- PUT de veículos.
+- DELETE de veículos.
+- GET de fabricantes.
+- POST de fabricantes.
+- PUT de fabricantes.
+- DELETE de fabricantes.
+- GET para teste da API.
 
-```text
-docs/postman.json
-```
+A coleção contém descrições das requisições e exemplos de JSON para POST e PUT.
 
-### Evidências dos testes
+O arquivo exportado está previsto para a pasta `docs/`, com o nome `colecao-postman.json`.
 
-Os registros dos testes foram organizados em capturas de tela:
-
-- **5 prints:** testes da API de veículos.
-- **5 prints:** testes da API de fabricantes.
-- **1 print:** teste adicional.
-
-As evidências demonstram as requisições realizadas e suas respectivas respostas.
-
-## 8. Estrutura do projeto
+## 9. Estrutura do projeto
 
 ```text
 LEGENDS-GARAGE/
 │
-├── assets/
-│   └── images/
-│       ├── porsche-destaque.jpg
-│       └── porsche-readme.jpg
+├── index.html
+|
+│    README.md
+|
+|         assets/images/
+│            ├── porsche-destaque.jpg
+│            └── porsche-readme.jpg
 │
 ├── css/
 │   └── style.css
 │
+├── docs/
+│   └── colecao-postman.json
+│
 ├── js/
 │   └── script.js
-│
-├── docs/
-│   └── postman.json
-│
-├── index.html
-│
-└── README.md
 ```
 
+
+## 10. Como executar o projeto
+
+1. Clone ou baixe o repositório do GitHub.
+2. Abra a pasta no Visual Studio Code.
+3. Abra o arquivo `index.html`.
+4. Execute utilizando a extensão Live Server.
+5. Acesse a aplicação pelo navegador.
+
+A conexão com a API MockAPI é necessária para consultar e manipular os registros.
+
+## 11. Links do projeto
+
+**Repositório GitHub:**
+
+[LEGENDS GARAGE — Acessar repositório](https://github.com/saimonpaiva-netizen/LEGENDS-GARAGE)
+
+**API REST — MockAPI:**
+
+- [Consultar veículos](https://6b0624cb57fa1297bb557b9e.mockapi.io/Legends-garage-api/veiculos)
+- [Consultar fabricantes](https://6b0624cb57fa1297bb557b9e.mockapi.io/Legends-garage-api/fabricantes)
+
+
+**API REST - MOCKAPI:**
+
+- [**URL base:**](https://mockapi.io/projects/6b0624cb57fa1297bb557b9e.mockapi.io/Legends-garage-api)
 ---
+ 
 
 <p align="center">
   <strong>LEGENDS GARAGE</strong><br>

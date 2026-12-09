@@ -1,0 +1,209 @@
+{
+  "info": {
+    "_postman_id": "9b7700c6-6451-4efc-800d-2d42dfd9dc93",
+    "name": "LEGENDS GARAGE API",
+    "description": "Coleção de requisições da API REST do projeto Legends Garage.\n\nA API permite cadastrar, consultar, atualizar e excluir veículos e fabricantes.\n\nRecursos disponíveis:\n- /veiculos\n- /fabricantes\n\nMétodos HTTP utilizados:\n- GET: consulta de registros.\n- POST: cadastro de registros.\n- PUT: atualização de registros.\n- DELETE: exclusão de registros.\n\nEsta coleção reúne as requisições utilizadas para testar e documentar a comunicação da aplicação com a API MockAPI.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60469304",
+    "_collection_link": "https://go.postman.co/collection/60469304-9b7700c6-6451-4efc-800d-2d42dfd9dc93?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "get-veiculos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://6b0624cb57fa1297bb557b9e.mockapi.io/Legends-garage-api/veiculos",
+          "protocol": "https",
+          "host": ["6b0624cb57fa1297bb557b9e", "mockapi", "io"],
+          "path": ["Legends-garage-api", "veiculos"]
+        },
+        "description": "Retorna todos os veículos cadastrados na API do Legends Garage."
+      },
+      "response": []
+    },
+    {
+      "name": "post-veiculos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful POST request\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"marca\": \"Porsche\",\n  \"modelo\": \"911 GT3\",\n  \"ano\": 2024,\n  \"preco\": 1500000,\n  \"potencia\": 510,\n  \"categoria\": \"Esportivo\",\n  \"cor\": \"Preto\"\n}",
+          "options": {"raw": {"language": "json"}}
+        },
+        "url": {
+          "raw": "https://6b0624cb57fa1297bb557b9e.mockapi.io/Legends-garage-api/veiculos",
+          "protocol": "https",
+          "host": ["6b0624cb57fa1297bb557b9e", "mockapi", "io"],
+          "path": ["Legends-garage-api", "veiculos"]
+        },
+        "description": "Cadastra um novo veículo na coleção Legends Garage. O corpo da requisição envia os campos marca, modelo, ano, preco, potencia, categoria e cor em formato JSON."
+      },
+      "response": []
+    },
+    {
+      "name": "put-veiculos",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"marca\": \"Porsche\",\n  \"modelo\": \"911 GT3\",\n  \"ano\": 2024,\n  \"preco\": 1600000,\n  \"potencia\": 510,\n  \"categoria\": \"Esportivo\",\n  \"cor\": \"Branco\"\n}",
+          "options": {"raw": {"language": "json"}}
+        },
+        "url": {
+          "raw": "https://6b0624cb57fa1297bb557b9e.mockapi.io/Legends-garage-api/veiculos/2",
+          "protocol": "https",
+          "host": ["6b0624cb57fa1297bb557b9e", "mockapi", "io"],
+          "path": ["Legends-garage-api", "veiculos", "2"]
+        },
+        "description": "Atualiza os dados do veículo identificado pelo ID informado na URL. O exemplo envia todos os campos do veículo em formato JSON. Use um ID que exista na API antes de executar a requisição."
+      },
+      "response": []
+    },
+    {
+      "name": "delete-veiculos",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://6b0624cb57fa1297bb557b9e.mockapi.io/Legends-garage-api/veiculos/1",
+          "protocol": "https",
+          "host": ["6b0624cb57fa1297bb557b9e", "mockapi", "io"],
+          "path": ["Legends-garage-api", "veiculos", "1"]
+        },
+        "description": "Exclui o veículo identificado pelo ID informado na URL. A requisição não utiliza Body. Confira se o ID existe antes de executar."
+      },
+      "response": []
+    },
+    {
+      "name": "get-fabricantes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://6b0624cb57fa1297bb557b9e.mockapi.io/Legends-garage-api/fabricantes",
+          "protocol": "https",
+          "host": ["6b0624cb57fa1297bb557b9e", "mockapi", "io"],
+          "path": ["Legends-garage-api", "fabricantes"]
+        },
+        "description": "Retorna todos os fabricantes cadastrados no recurso /fabricantes da API Legends Garage."
+      },
+      "response": []
+    },
+    {
+      "name": "post-fabricantes",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Porsche\",\n  \"pais\": \"Alemanha\",\n  \"ano_fundacao\": 1931,\n  \"especialidade\": \"Esportivos\",\n  \"descricao\": \"Fabricante alemã de automóveis.\"\n}",
+          "options": {"raw": {"language": "json"}}
+        },
+        "url": {
+          "raw": "https://6b0624cb57fa1297bb557b9e.mockapi.io/Legends-garage-api/fabricantes",
+          "protocol": "https",
+          "host": ["6b0624cb57fa1297bb557b9e", "mockapi", "io"],
+          "path": ["Legends-garage-api", "fabricantes"]
+        },
+        "description": "Cadastra um novo fabricante na API. O Body envia os campos nome, pais, ano_fundacao, especialidade e descricao em formato JSON. A especialidade utiliza uma das opções fixas definidas no projeto."
+      },
+      "response": []
+    },
+    {
+      "name": "put-fabricantes",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Porsche AG\",\n  \"pais\": \"Alemanha\",\n  \"ano_fundacao\": 1931,\n  \"especialidade\": \"Esportivos\",\n  \"descricao\": \"Fabricante alemã de automóveis esportivos, sediada em Stuttgart.\"\n}",
+          "options": {"raw": {"language": "json"}}
+        },
+        "url": {
+          "raw": "https://6b0624cb57fa1297bb557b9e.mockapi.io/Legends-garage-api/fabricantes/1",
+          "protocol": "https",
+          "host": ["6b0624cb57fa1297bb557b9e", "mockapi", "io"],
+          "path": ["Legends-garage-api", "fabricantes", "1"]
+        },
+        "description": "Atualiza os dados do fabricante identificado pelo ID informado na URL. O exemplo envia todos os campos do fabricante em formato JSON. Use um ID que exista na API antes de executar a requisição."
+      },
+      "response": []
+    },
+    {
+      "name": "delete-fabricantes",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://6b0624cb57fa1297bb557b9e.mockapi.io/Legends-garage-api/fabricantes/2",
+          "protocol": "https",
+          "host": ["6b0624cb57fa1297bb557b9e", "mockapi", "io"],
+          "path": ["Legends-garage-api", "fabricantes", "2"]
+        },
+        "description": "Exclui o fabricante identificado pelo ID informado na URL. A requisição não utiliza Body. Confira se o ID existe antes de executar."
+      },
+      "response": []
+    },
+    {
+      "name": "get-teste-api",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://6b0624cb57fa1297bb557b9e.mockapi.io/Legends-garage-api/veiculos",
+          "protocol": "https",
+          "host": ["6b0624cb57fa1297bb557b9e", "mockapi", "io"],
+          "path": ["Legends-garage-api", "veiculos"]
+        },
+        "description": "Realiza uma requisição GET ao recurso /veiculos para verificar se a API está acessível e respondendo."
+      },
+      "response": []
+    },
+    {
+      "name": "get-veiculos-por-id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://6b0624cb57fa1297bb557b9e.mockapi.io/Legends-garage-api/veiculos/5",
+          "protocol": "https",
+          "host": ["6b0624cb57fa1297bb557b9e", "mockapi", "io"],
+          "path": ["Legends-garage-api", "veiculos", "5"]
+        },
+        "description": "Retorna os dados de um veículo específico. O ID do veículo deve ser informado no final da URL; neste exemplo, o ID utilizado é 5."
+      },
+      "response": []
+    }
+  ]
+}
