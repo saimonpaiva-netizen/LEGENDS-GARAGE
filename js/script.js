@@ -1,3 +1,4 @@
+
 const API_BASE = "https://6b0624cb57fa1297bb557b9e.mockapi.io/Legends-garage-api";
 const API_VEICULOS = `${API_BASE}/veiculos`;
 const API_FABRICANTES = `${API_BASE}/fabricantes`;
@@ -266,8 +267,9 @@ function atualizarDashboard(veiculos, fabricantes) {
         0
     );
 
+    // Categorias desconhecidas também são agrupadas em Outros.
     const categorias = new Set(
-        veiculos.map(veiculo => normalizarTexto(veiculo.categoria))
+        veiculos.map(veiculo => obterCategoria(veiculo.categoria))
     );
 
     const ultimo = veiculos[veiculos.length - 1];
@@ -291,13 +293,14 @@ function atualizarDashboard(veiculos, fabricantes) {
     });
 }
 
+// Classifica as categorias recebidas da API.
 function obterCategoria(categoria) {
     const nome = normalizarTexto(categoria);
 
     if (nome.includes("esportivo")) return "esportivo";
     if (nome.includes("classico")) return "classico";
     if (nome.includes("supercarro")) return "supercarro";
-    if (nome === "suv") return "suv";
+    if (nome === "suv" || nome === "suvs") return "suv";
     if (nome === "sedan") return "sedan";
 
     return "outros";
@@ -384,20 +387,20 @@ function validarVeiculo(veiculo) {
         "Sedan",
         "Outros"
     ];
-
-    return Boolean(
-        veiculo.marca &&
-        veiculo.modelo &&
-        Number.isInteger(veiculo.ano) &&
-        veiculo.ano >= 1886 &&
-        veiculo.ano <= anoAtual + 1 &&
-        Number.isFinite(veiculo.preco) &&
-        veiculo.preco > 0 &&
-        Number.isFinite(veiculo.potencia) &&
-        veiculo.potencia > 0 &&
-        categoriasValidas.includes(veiculo.categoria) &&
-        veiculo.cor
-    );
+return Boolean(
+    veiculo.marca &&
+    veiculo.modelo &&
+    Number.isInteger(veiculo.ano) &&
+    veiculo.ano >= 1880 &&
+    veiculo.ano <= anoAtual + 1 &&
+    Number.isFinite(veiculo.preco) &&
+    veiculo.preco > 0 &&
+    veiculo.preco <= 1000000000 &&
+    Number.isFinite(veiculo.potencia) &&
+    veiculo.potencia > 0 &&
+    categoriasValidas.includes(veiculo.categoria) &&
+    veiculo.cor
+);
 }
 
 async function cadastrarVeiculo(evento) {
@@ -631,18 +634,22 @@ async function excluirFabricante(id) {
         await atualizarAposOperacao("Fabricante excluído com sucesso!");
     } catch (erro) {
         console.error(erro);
-        mostrarMensagem("Não foi possível excluir este fabricante.", "erro");
+        mostrarMensagem("Não foi possível excluir o fabricante.", "erro");
     }
 }
 
+// Pesquisa e filtro de veículos.
 async function filtrarVeiculos() {
-    const pesquisa = normalizarTexto(
-        selecionar("#pesquisa-carro").value
-    );
+    const campoPesquisa = selecionar("#pesquisa-carro");
+    const campoCategoria = selecionar("#filtro-categoria");
 
-    const categoria = normalizarTexto(
-        selecionar("#filtro-categoria").value
-    );
+    if (!campoPesquisa || !campoCategoria) return;
+
+    const pesquisa = normalizarTexto(campoPesquisa.value);
+
+    const categoria = campoCategoria.value
+        ? obterCategoria(campoCategoria.value)
+        : "";
 
     try {
         const resposta = await requisicaoAPI(API_VEICULOS);
@@ -657,12 +664,13 @@ async function filtrarVeiculos() {
 
             const correspondeCategoria =
                 !categoria ||
-                normalizarTexto(veiculo.categoria) === categoria;
+                obterCategoria(veiculo.categoria) === categoria;
 
             return correspondeTexto && correspondeCategoria;
         });
 
         renderizarVeiculos(resultado, "#lista-veiculos");
+
     } catch (erro) {
         console.error(erro);
         mostrarMensagem("Não foi possível filtrar os veículos.", "erro");
@@ -765,13 +773,26 @@ function configurarAbas() {
     });
 }
 
+// Faz os cards do Dashboard aplicarem o filtro correspondente.
 function configurarCategorias() {
+    const filtro = selecionar("#filtro-categoria");
+    const pesquisa = selecionar("#pesquisa-carro");
+
+    if (!filtro || !pesquisa) return;
+
     selecionarTodos(".category-card[data-category]").forEach(card => {
         card.addEventListener("click", () => {
             abrirSecao("colecao");
 
-            selecionar("#filtro-categoria").value = card.dataset.category;
-            selecionar("#pesquisa-carro").value = "";
+            const categoriaCard = obterCategoria(card.dataset.category);
+
+            const opcao = Array.from(filtro.options).find(option =>
+                option.value &&
+                obterCategoria(option.value) === categoriaCard
+            );
+
+            filtro.value = opcao ? opcao.value : "";
+            pesquisa.value = "";
 
             filtrarVeiculos();
         });
@@ -794,8 +815,16 @@ function configurarFormularios() {
 }
 
 function configurarPesquisa() {
-    selecionar("#pesquisa-carro").addEventListener("input", filtrarVeiculos);
-    selecionar("#filtro-categoria").addEventListener("change", filtrarVeiculos);
+    const campoPesquisa = selecionar("#pesquisa-carro");
+    const campoCategoria = selecionar("#filtro-categoria");
+
+    if (campoPesquisa) {
+        campoPesquisa.addEventListener("input", filtrarVeiculos);
+    }
+
+    if (campoCategoria) {
+        campoCategoria.addEventListener("change", filtrarVeiculos);
+    }
 }
 
 function configurarAcoesCards() {
