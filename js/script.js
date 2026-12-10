@@ -267,7 +267,10 @@ function atualizarDashboard(veiculos, fabricantes) {
         0
     );
 
-    // Categorias desconhecidas também são agrupadas em Outros.
+    const mediaPreco = veiculos.length > 0
+        ? valorTotal / veiculos.length
+        : 0;
+
     const categorias = new Set(
         veiculos.map(veiculo => obterCategoria(veiculo.categoria))
     );
@@ -277,6 +280,7 @@ function atualizarDashboard(veiculos, fabricantes) {
     const dados = {
         "#total-veiculos": veiculos.length,
         "#valor-colecao": formatarMoeda(valorTotal),
+        "#media-preco": formatarMoeda(mediaPreco),
         "#total-categorias": categorias.size,
         "#total-fabricantes": fabricantes.length,
         "#ultimo-cadastro": ultimo
@@ -293,7 +297,6 @@ function atualizarDashboard(veiculos, fabricantes) {
     });
 }
 
-// Classifica as categorias recebidas da API.
 function obterCategoria(categoria) {
     const nome = normalizarTexto(categoria);
 
@@ -387,20 +390,21 @@ function validarVeiculo(veiculo) {
         "Sedan",
         "Outros"
     ];
-return Boolean(
-    veiculo.marca &&
-    veiculo.modelo &&
-    Number.isInteger(veiculo.ano) &&
-    veiculo.ano >= 1880 &&
-    veiculo.ano <= anoAtual + 1 &&
-    Number.isFinite(veiculo.preco) &&
-    veiculo.preco > 0 &&
-    veiculo.preco <= 1000000000 &&
-    Number.isFinite(veiculo.potencia) &&
-    veiculo.potencia > 0 &&
-    categoriasValidas.includes(veiculo.categoria) &&
-    veiculo.cor
-);
+
+    return Boolean(
+        veiculo.marca &&
+        veiculo.modelo &&
+        Number.isInteger(veiculo.ano) &&
+        veiculo.ano >= 1880 &&
+        veiculo.ano <= anoAtual + 1 &&
+        Number.isFinite(veiculo.preco) &&
+        veiculo.preco > 0 &&
+        veiculo.preco <= 1000000000 &&
+        Number.isFinite(veiculo.potencia) &&
+        veiculo.potencia > 0 &&
+        categoriasValidas.includes(veiculo.categoria) &&
+        veiculo.cor
+    );
 }
 
 async function cadastrarVeiculo(evento) {
@@ -638,7 +642,6 @@ async function excluirFabricante(id) {
     }
 }
 
-// Pesquisa e filtro de veículos.
 async function filtrarVeiculos() {
     const campoPesquisa = selecionar("#pesquisa-carro");
     const campoCategoria = selecionar("#filtro-categoria");
@@ -773,7 +776,6 @@ function configurarAbas() {
     });
 }
 
-// Faz os cards do Dashboard aplicarem o filtro correspondente.
 function configurarCategorias() {
     const filtro = selecionar("#filtro-categoria");
     const pesquisa = selecionar("#pesquisa-carro");
